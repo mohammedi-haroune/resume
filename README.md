@@ -1,15 +1,15 @@
 # haroune.me
 
-Source for Haroune Mohammedi's personal site ([haroune.me](https://haroune.me)) and printable CV — both shipped in **English** and **French**, with Arabic scaffolded.
+Source for Haroune Mohammedi's personal site ([haroune.me](https://haroune.me)) and printable CV. Site ships in **English**, **French**, and **Arabic** (RTL); the PDF ships in English and French (Arabic pending).
 
 ## What's in here
 
 | Deliverable        | Source                                                | Output                                                       |
 | ------------------ | ----------------------------------------------------- | ------------------------------------------------------------ |
-| Static site        | `site/template.mjs` + `site/locales/{en,fr}.mjs`      | `dist/index.html` (en), `dist/fr/index.html` (fr)            |
+| Static site        | `site/template.mjs` + `site/locales/{en,fr,ar}.mjs`   | `dist/index.html` (en), `dist/fr/index.html`, `dist/ar/index.html` |
 | Printable CV (PDF) | `cv/PlushCV.cls` + `cv/resume_{en,fr}.tex`            | `haroune_mohammedi_cv_en.pdf`, `haroune_mohammedi_cv_fr.pdf` |
 
-The site uses CSS logical properties throughout, so the same stylesheet renders correctly for LTR (en/fr) and RTL (ar) the moment an `ar.mjs` locale is added. The PDF class loads `polyglossia` and accepts `\documentclass[english|french|arabic]{plushcv}`.
+The site uses CSS logical properties throughout, so the same stylesheet renders LTR (en/fr) and RTL (ar) from one source. The PDF class loads `polyglossia` and accepts `\documentclass[english|french|arabic]{plushcv}` — the Arabic option is scaffolded but no `cv/resume_ar.tex` ships yet.
 
 ## Build
 

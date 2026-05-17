@@ -25,24 +25,18 @@ function assetPath(htmlLang, asset) {
   return `${prefix}${asset}`;
 }
 
-// Build relative path for navigation and other links based on current locale depth
-// English (root):
-//   - to root: ./
-//   - to fr: fr/
-// French (fr/):
-//   - to root: ../
-//   - to fr: ./
+// Build relative path from the current locale page to another locale's page.
+// English lives at the site root (`/`); every other locale lives one level
+// deeper (`/<lang>/`). This works for any number of locales without further
+// special-casing.
 function navPath(currentLang, targetLang) {
-  if (currentLang === targetLang) {
-    return "./";
+  if (currentLang === targetLang) return "./";
+  if (currentLang === "en") {
+    // From root: target is one level deeper.
+    return `${targetLang}/`;
   }
-  if (currentLang === "en" && targetLang === "fr") {
-    return "fr/";
-  }
-  if (currentLang === "fr" && targetLang === "en") {
-    return "../";
-  }
-  return targetLang === "en" ? "/" : `/${targetLang}/`;
+  // From `/<lang>/`: climb one level, then descend (or stop at root for en).
+  return targetLang === "en" ? "../" : `../${targetLang}/`;
 }
 
 // Build relative path for files (PDFs, etc) based on locale depth
@@ -94,7 +88,20 @@ ${alternates
       href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="${assetPath(t.htmlLang, "css/styles.css")}" />
+${
+  // Arabic-capable fonts are only needed when the page actually renders
+  // Arabic text — pulling them in unconditionally would cost every visitor
+  // ~80kb of glyphs they'd never see. The CSS already wires Cairo + IBM Plex
+  // Sans Arabic into the font tokens under [lang="ar"], so loading the
+  // families here is the last piece the AR locale needs.
+  t.htmlLang === "ar"
+    ? `    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+`
+    : ""
+}    <link rel="stylesheet" href="${assetPath(t.htmlLang, "css/styles.css")}" />
 
     <script type="application/ld+json">
 ${JSON.stringify(

@@ -15,7 +15,7 @@ The two deliverables intentionally have **separate sources** (the website covers
 
 - `en` — English (default; served at `/`)
 - `fr` — French (served at `/fr/`)
-- `ar` — Arabic (scaffolded only — see "Adding Arabic" below)
+- `ar` — Arabic, RTL (served at `/ar/`). Site is live; PDF still pending — `ar.mjs` points its `cvFile` at the English PDF as a fallback.
 
 Adding a new locale to the site is a single step: drop `site/locales/<lang>.mjs` and rerun `make site`. `build.mjs` discovers locales, generates per-locale HTML, and wires hreflang + sitemap alternates automatically.
 
@@ -126,11 +126,25 @@ The resume leads with **Senior Data Engineer** positioning. MLOps experience is 
 - Section labels follow French CV norms (`Expérience`, `Formation`, `Compétences`) rather than literal translations.
 - Month abbreviations: `Janv., Févr., Mars, Avr., Mai, Juin, Juil., Août, Sept., Oct., Nov., Déc.`
 
-## Adding Arabic (future)
+## Arabic notes
 
-1. **Site:** create `site/locales/ar.mjs` with `htmlLang: "ar"` and `dir: "rtl"`. Add `<link>` tags in `site/template.mjs` to load Cairo + IBM Plex Sans Arabic from Google Fonts (the CSS tokens already point at them under `[lang="ar"]`). `build.mjs` picks it up automatically.
-2. **PDF:** drop an Arabic OpenType font (e.g., Amiri, Noto Naskh Arabic) into `cv/fonts/`, uncomment the `\arabicfont` scaffold in `cv/PlushCV.cls`, and flip the minipage column order + replace `\raggedright` with `\raggedleft` in a new `cv/resume_ar.tex`.
-3. **CSS:** review `writing-mode: sideways-rl` on `.scroll-label` and the `.tl-dot` transform offset — both are scaffolded but warrant visual verification.
+The site Arabic (`/ar/`) is live. Translation conventions used in `ar.mjs`:
+
+- Tech vocabulary stays English (Databricks, PySpark, MLOps, …) — same as the French market convention; that's what recruiters search for and what engineers actually say.
+- Job titles also stay English (`Senior Data Engineer`, `Data Architect`).
+- Section labels follow Arabic CV norms (`الخبرة`, `المهارات`, `التعليم`) rather than literal translations.
+- Months use the MENA-standard Arabicization (`يناير`, `فبراير`, …), not the Levantine system.
+- Numerals stay Western Arabic (`50M+`, `90%`) — dominant in MENA tech writing.
+- Inline transformation arrows use `←` (matches RTL reading flow); the CSS already flips the bullet `→` to `←` under `[dir="rtl"]`.
+
+The Arabic PDF is still pending. To add it:
+1. Drop an Arabic OpenType font (Amiri / Noto Naskh Arabic / Cairo) into `cv/fonts/`, uncomment the `\arabicfont` scaffold in `cv/PlushCV.cls`.
+2. Create `cv/resume_ar.tex` based on `cv/resume_fr.tex`, but flip the minipage column order and replace `\raggedright` with `\raggedleft`.
+3. Add a `make pdf-ar` target, then update `ar.mjs`'s `cvFile` to `haroune_mohammedi_cv_ar.pdf`.
+
+Visual items still worth eyeballing on the AR site once the user views it:
+- `.scroll-label` uses `writing-mode: sideways-rl` — works in both directions, but Arabic-glyph rotation should be inspected.
+- The mobile menu slide-in transform inverts via the `--dir` token; verify the hamburger feels correct on RTL.
 
 ## Licensing
 
