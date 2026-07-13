@@ -35,20 +35,19 @@
 //
 //   8. First-person verbs are masculine singular (matching the author).
 //
-//   9. cvFile points at the English PDF as a fallback until an Arabic PDF
-//      ships — better than a 404 link, and Arabic-speaking recruiters in the
-//      Paris market would expect an English CV anyway.
+//   9. cvFile points at the Arabic PDF (built via `make pdf-ar` from
+//      cv/resume_ar.tex, using Amiri for body and headings).
 
 export default {
   htmlLang: "ar",
   dir: "rtl",
   ogLocale: "ar_AR",
-  cvFile: "haroune_mohammedi_cv_en.pdf",
+  cvFile: "haroune_mohammedi_cv_ar.pdf",
 
   meta: {
     title: "Haroune Mohammedi — Senior Data Engineer",
     description:
-      "Senior Data Engineer مقيم في باريس. أكثر من 7 سنوات في تصميم خطوط بيانات بمقاييس كبيرة على Databricks وPySpark وKafka — جسر بين التنفيذ التقني والأثر التجاري.",
+      "Senior Data Engineer مقيم في باريس. أكثر من 7 سنوات في تصميم خطوط بيانات على نطاق واسع على Databricks وPySpark وKafka — جسر بين التنفيذ التقني والأثر التجاري.",
   },
 
   langSwitcher: {
@@ -75,7 +74,7 @@ export default {
     taglineLead: "أبني خطوط بيانات",
     taglineAccent: "تُحوِّل البيانات إلى قيمة تجارية حقيقية.",
     greeting: "أنا",
-    contactLabel: "تواصلوا معي عبر",
+    contactLabel: "تواصل معي عبر",
     socials: { email: "البريد", linkedin: "LinkedIn", github: "GitHub" },
     summary: `خلال السنوات السبع الماضية، عملتُ على بناء خطوط بيانات
       ضخمة تعتمد عليها الشركات في إنتاجها الفعلي. في Engie، يعني ذلك
@@ -109,7 +108,7 @@ export default {
       `أنا Senior Data Engineer مقيم في باريس، أتمتّع بـ
        <span class="hl">أكثر من 7 سنوات من الخبرة</span>
        في بناء أنظمة بيانات تعمل فعلاً في الإنتاج.`,
-      `تركيزي الحالي على هندسة خطوط البيانات بمقاييس كبيرة باستخدام
+      `تركيزي الحالي على هندسة خطوط البيانات على نطاق واسع باستخدام
        Databricks وPySpark. في Engie، أعمل مع بيانات استهلاك الطاقة
        عالية التردد — أكثر من 50 مليون سجل يومياً — وأصمّم خطوطاً
        يجب أن تكون سريعة، موثوقة، وقابلة للصيانة. اختصرتُ أوقات تنفيذ
@@ -139,7 +138,7 @@ export default {
         role: "Senior Data Engineer",
         company: "Engie",
         bullets: [
-          `تصميم وتنفيذ خطوط بيانات بمقاييس كبيرة تعالج
+          `تصميم وتنفيذ خطوط بيانات على نطاق واسع تعالج
            <strong>أكثر من 50 مليون سجل يومياً</strong>
            من بيانات استهلاك الطاقة عالية التردد (فواصل 30 دقيقة) على
            Databricks/PySpark.`,
@@ -163,7 +162,7 @@ export default {
         company: "Quadratic",
         bullets: [
           `تصميم وتنفيذ
-           <strong>خط بيانات لحظي لدمج بيانات البلوكشين</strong>،
+           <strong>خط بيانات في الوقت الفعلي لدمج بيانات البلوكشين</strong>،
            يزامن أحداث Smart Contracts على السلسلة مع MongoDB، ويربط
            بيانات Web3 بتطبيقات Web2.`,
           `تصميم مخطط MongoDB ونماذج البيانات المُحسَّنة لأداء
@@ -198,13 +197,13 @@ export default {
         tags: ["Python", "MLflow", "Seldon Core", "Kubernetes", "Docker", "GCP"],
       },
       {
-        period: "سبتمبر 2017 — يوليو 2019",
+        period: "سبتمبر 2017 — يونيو 2019",
         location: "الجزائر العاصمة، الجزائر",
         role: "Data Engineer",
         company: "BigMama Technology — منصة الرصد الصحي",
         bullets: [
           `بناء ونشر
-           <strong>منصة رصد صحي لحظي</strong>
+           <strong>منصة رصد صحي في الوقت الفعلي</strong>
            للمسنّين الذين يعيشون وحدهم، باستخدام Akka وSpark وKafka
            وElasticsearch وFirebase — التوافر العالي كان متطلباً إنسانياً،
            لا مجرّد رفاهية هندسية.`,
@@ -238,7 +237,7 @@ export default {
       },
       {
         name: "قواعد البيانات وAPIs",
-        tags: ["MongoDB", "GraphQL", "Flask", "Django"],
+        tags: ["MongoDB", "GraphQL", "Flask", "FastAPI"],
       },
     ],
   },
@@ -250,7 +249,7 @@ export default {
       {
         year: "2025 — حتى الآن · مشروع شخصي",
         name: "HomeLab",
-        stack: ["Proxmox", "Ansible", "Python", "Linux"],
+        stack: ["Proxmox", "TrueNAS", "Nginx", "VPN"],
         desc: `كنتُ أحلم بـ HomeLab منذ سنوات. العام الماضي بنيتُه أخيراً،
           فصار مشروعي المفضّل.
           <br /><br />
@@ -293,7 +292,7 @@ export default {
     items: [
       {
         degree: "دكتوراه في الذكاء الاصطناعي",
-        degreeNote: "بدوام جزئي، قائمة حالياً",
+        degreeNote: "بدوام جزئي، جارية",
         school:
           "جامعة هواري بومدين للعلوم والتكنولوجيا (USTHB)",
         note: "إدارة خدمات البيانات في البيئات السحابية المتعدّدة",
@@ -323,7 +322,7 @@ export default {
     titleLead: "تواصل",
     titleAccent: "معي.",
     sub: `منفتح على فرص Senior Data Engineer وData Architect في باريس وما
-      حولها. مسرور دائماً بالحديث عن بنية البيانات، أو MLOps، أو الأنظمة
+      حولها. مسرور دائماً بالحديث عن بنية البيانات أو الأنظمة
       الموزّعة.`,
     emailLabel: "mohammedi.haroun@gmail.com",
     linkedinLabel: "LinkedIn",

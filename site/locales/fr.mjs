@@ -19,7 +19,7 @@ export default {
   meta: {
     title: "Haroune Mohammedi — Senior Data Engineer",
     description:
-      "Senior Data Engineer basé à Paris. 7+ ans à concevoir des pipelines de données à grande échelle sur Databricks, PySpark, Kafka — au croisement de l'expertise technique et de l'impact business.",
+      "Senior Data Engineer basé à Paris. 7+ ans à concevoir des pipelines à grande échelle sur Databricks, PySpark, Kafka — expertise technique et impact business.",
   },
 
   langSwitcher: {
@@ -76,7 +76,7 @@ export default {
     label: "À propos",
     title: "Qui suis-je",
     paragraphs: [
-      `Senior Data Engineer basé à Paris, fort de plus de
+      `Senior Data Engineer basé à Paris, avec plus de
        <span class="hl">7 ans d'expérience</span> à construire des
        systèmes de données qui tiennent vraiment en production.`,
       `Aujourd'hui, je suis focalisé sur l'ingénierie de pipelines à
@@ -93,7 +93,7 @@ export default {
        et au support de production. Comprendre les enjeux métier en
        profondeur et faire le pont entre l'implémentation technique et les
        vrais besoins business, c'est ce qui me motive.`,
-      `Auparavant, j'ai participé à construire from scratch une plateforme
+      `Auparavant, j'ai participé à construire de zéro une plateforme
        MLOps chez BigMama Technology, et passé plusieurs années à fond
        dans les systèmes distribués avec Scala, Akka et Kafka. Ce socle
        continue à structurer ma façon de penser l'architecture data
@@ -182,7 +182,7 @@ export default {
         tags: ["Python", "MLflow", "Seldon Core", "Kubernetes", "Docker", "GCP"],
       },
       {
-        period: "Sept. 2017 — Juil. 2019",
+        period: "Sept. 2017 — Juin 2019",
         location: "Alger, Algérie",
         role: "Data Engineer",
         company: "BigMama Technology — Plateforme de monitoring santé",
@@ -223,7 +223,7 @@ export default {
       },
       {
         name: "Bases de données & APIs",
-        tags: ["MongoDB", "GraphQL", "Flask", "Django"],
+        tags: ["MongoDB", "GraphQL", "Flask", "FastAPI"],
       },
     ],
   },
@@ -235,7 +235,7 @@ export default {
       {
         year: "2025 — Présent · Projet personnel",
         name: "HomeLab",
-        stack: ["Proxmox", "Ansible", "Python", "Linux"],
+        stack: ["Proxmox", "TrueNAS", "Nginx", "VPN"],
         desc: `Je rêvais d'un HomeLab depuis des années. L'an dernier je
           l'ai enfin construit, et c'est devenu mon projet préféré.
           <br /><br />
@@ -314,8 +314,8 @@ export default {
     titleLead: "Restons en",
     titleAccent: "contact.",
     sub: `Ouvert aux opportunités Senior Data Engineer et Data Architect à
-      Paris et au-delà. Toujours partant pour parler architecture data,
-      MLOps ou systèmes distribués.`,
+      Paris et au-delà. Toujours partant pour parler architecture data
+      ou systèmes distribués.`,
     emailLabel: "mohammedi.haroun@gmail.com",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",

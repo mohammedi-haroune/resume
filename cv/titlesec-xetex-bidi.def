@@ -1,0 +1,7 @@
+%% Local override — intentionally empty.
+%% The upstream bidi/titlesec adaptation (v0.1, 2010) mismatches the
+%% titlesec 2025 API and causes a "Missing \begin{document}" hard error.
+%% PlushCV's section macros do not use titlesec's \hang shape, so bidi
+%% direction-awareness for that shape is not needed.
+\ProvidesFile{titlesec-xetex-bidi.def}[2025/05/18 v0.2 no-op for titlesec+bidi]
+\endinput

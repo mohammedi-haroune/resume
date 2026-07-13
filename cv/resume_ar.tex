@@ -1,0 +1,189 @@
+% =============================================================================
+%   Haroune Mohammedi — CV (العربية)
+%   Build: `make pdf-ar`  →  haroune_mohammedi_cv_ar.pdf at repo root.
+%   Compiled from inside cv/ so PlushCV.cls, fonts/ and icons/ resolve locally.
+%
+%   RTL conventions:
+%     - Minipage order is flipped vs EN/FR: narrow column first (appears on
+%       the right visually), wide column second (appears on the left).
+%     - \raggedright → \raggedleft throughout column bodies.
+%     - Bullet arrow: \ding{213} (left-pointing) instead of \ding{212}.
+%     - English tech terms and job titles stay in Latin script; bidi handles
+%       inline direction switching automatically.
+%     - Month names follow MENA-standard Arabicization (يناير، فبراير، …).
+% =============================================================================
+
+\documentclass[arabic]{plushcv}
+\usepackage{enumitem}
+\pagestyle{empty}
+% Amiri is set here — after documentclass (bidi fully loaded) — not in the cls,
+% to avoid spurious preamble output during mid-bidi-init font switching.
+\setmainfont[Path=fonts/amiri/,BoldFont=Amiri-Bold.ttf,Script=Arabic]{Amiri-Regular.ttf}
+\newfontfamily\arabicfont[Path=fonts/amiri/,BoldFont=Amiri-Bold.ttf,Script=Arabic]{Amiri-Regular.ttf}
+\begin{document}
+
+% Use left-pointing arrow for RTL bullet lists
+\renewenvironment{tightemize}{
+\vspace{-\topsep}\begin{itemize}[label=\ding{213}]\itemsep1pt \parskip0pt \parsep0pt}
+{\end{itemize}\vspace{-\topsep}}
+
+\setlist[itemize]{leftmargin=*}
+
+% ---------------------------------------------------------------------- TITRE --
+\small{
+\namesection{Haroune}{Mohammedi}{Senior Data Engineer}{\small\contactline{Paris}{\href{https://www.github.com/mohammedi-haroune}{GitHub}}{\href{https://www.linkedin.com/in/haroune-mohammedi-3b3836170/}{LinkedIn}}{\href{mailto:mohammedi.haroun@gmail.com}{mohammedi.haroun@gmail.com}}{\href{tel:+33626850080}{0626850080}}{\href{https://haroune.me}{haroune.me}}}
+}
+
+\vspace{16pt}
+
+{\raggedleft
+متخصّص في خطوط البيانات الموزَّعة على نطاق واسع على Databricks/PySpark، أعمل حالياً في Engie: أكثر من 50 مليون سجل يومياً من بيانات الطاقة عالية التردد، وتحسينات في الأداء تتجاوز 90\%، وترحيل مهام ETL الموروثة من Oracle. أتولّى المشاريع من البداية إلى النهاية. جوهر نهجي: ردم الهوّة بين التنفيذ التقني وأثره التجاري الحقيقي.\par}
+
+\vspace{-6pt}
+
+% --------------------------------------------------------------- COLONNE 1 (narrow, right side in RTL) ----
+\noindent
+\begin{minipage}[t]{4.4cm}
+\raggedleft
+
+\section{المهارات}
+\sectionsep
+\location{اللغات البرمجية:}
+Python \textbullet{} Scala/Akka \textbullet{} SQL \textbullet{} Shell \\
+\sectionsep
+
+\location{هندسة البيانات:}
+PySpark \textbullet{} Apache Spark \textbullet{} Databricks \textbullet{} Kafka \textbullet{} Elasticsearch \\
+\sectionsep
+
+\location{السحابة وDevOps والبنية التحتية:}
+Docker \textbullet{} Kubernetes \textbullet{} Linux \textbullet{} Proxmox \textbullet{} Gitlab CI/CD \textbullet{} AWS \textbullet{} GCP \\
+\sectionsep
+
+\location{قواعد البيانات وAPIs:}
+MongoDB \textbullet{} GraphQL \textbullet{} Flask \textbullet{} FastAPI \\
+
+\sectionsep
+
+\section{التعليم}
+\runsubsection{USTHB}
+\sectionsep
+\sectionsep
+
+\textbf{دكتوراه في الذكاء الاصطناعي} \\
+\location{سبتمبر 2019 -- جارية | الجزائر}
+إدارة خدمات البيانات في البيئات السحابية المتعدّدة \\
+
+\sectionsep
+\textbf{ماجستير في الذكاء الاصطناعي} \\
+\location{سبتمبر 2017 -- يونيو 2019 | الجزائر}
+مشروع التخرّج: نظام توصية قائم على الرسوم البيانية.
+
+\sectionsep
+\textbf{ليسانس في علوم الحاسوب} \\
+\location{سبتمبر 2014 -- يونيو 2017 | الجزائر}
+مشروع التخرّج: التنبؤ بالعلاقات بين خدمات الويب باستخدام Spark.
+\sectionsep
+
+\section{المراجع}
+
+\href{https://www.linkedin.com/in/pr-youcef-aklouf-08485729/}{\textbf{أ.د.\ يوسف عقلوف}}، أستاذ USTHB | R\&D رينو، فرنسا \\
+\begingroup
+\setbox0=\hbox{
+\includegraphics[scale=0.1,trim={0 1cm 0cm 0cm}]{icons/mail.png}\hspace{0.1cm} yaklouf@yahoo.fr
+}
+\parbox{\wd0}{\box0}
+\endgroup
+
+\sectionsep
+\href{https://www.linkedin.com/in/jhadjar/}{\textbf{جقورتا حدّار}}، CTO، BigMama Technology \\
+\begingroup
+\setbox0=\hbox{
+\includegraphics[scale=0.1,trim={0 1cm 0cm 0cm}]{icons/mail.png}\hspace{0.1cm} jugurtha.hadjar@gmail.com
+}
+\parbox{\wd0}{\box0}
+\endgroup
+
+\end{minipage}
+\hfill
+% --------------------------------------------------------------- COLONNE 2 (wide, left side in RTL) ----
+\begin{minipage}[t]{14.2cm}
+\raggedleft
+
+\section{الخبرة}
+
+\runsubsection{Engie}
+\descript{| Senior Data Engineer}
+\hfill
+\location{فبراير 2024 -- حتى الآن | باريس، فرنسا}
+\vspace{\topsep}
+\begin{tightemize}
+\sectionsep
+\item تصميم وتنفيذ خطوط بيانات على نطاق واسع تعالج أكثر من 50 مليون سجل يومياً من بيانات استهلاك الطاقة عالية التردد (فواصل 30 دقيقة) على Databricks/PySpark.
+\item ترحيل مهام ETL القديمة من PL/SQL إلى PySpark على Databricks، مع خفض وقت التنفيذ من عدة أسابيع إلى بضع ساعات.
+\item تحسين خطوط PySpark بنسبة تتجاوز 90\% في الأداء (10 ساعات $\leftarrow$ أقل من ساعة) عبر ضبط Spark، استراتيجيات التقسيم، وتصميم بنية قابلة للتوسع.
+\item قيادة المشاريع من البداية إلى النهاية: التحليل الوظيفي، تصميم البنية، التطوير، الاختبار، النشر، ودعم الإنتاج.
+\end{tightemize}
+\sectionsep
+\sectionsep
+
+\runsubsection{Quadratic}
+\descript{| Senior Data Engineer}
+\hfill
+\location{مايو 2022 -- يناير 2024 | باريس، فرنسا}
+\vspace{5pt}
+\begin{tightemize}
+\sectionsep
+\item تصميم وتنفيذ خط بيانات في الوقت الفعلي لدمج بيانات البلوكشين، يزامن أحداث Smart Contracts على السلسلة مع MongoDB، ويربط بيانات Web3 بتطبيقات Web2.
+\item تصميم مخطط MongoDB ونماذج البيانات المُحسَّنة لأداء الاستعلامات، عبر ترجمة هياكل أحداث البلوكشين الخام إلى وثائق نظيفة ومنظَّمة.
+\item تحديد مخطط GraphQL وأنماط الوصول إلى البيانات لعرض بيانات العقود والمعاملات لتطبيقات الواجهة الأمامية.
+\end{tightemize}
+\sectionsep
+\sectionsep
+
+\runsubsection{BigMama Technology}
+\descript{| Senior Data Engineer}
+\hfill
+\location{يوليو 2019 -- أبريل 2022 | الجزائر العاصمة، الجزائر}
+\vspace{5pt}
+\begin{tightemize}
+\sectionsep
+\item مطوّر رئيسي لمنصة MLOps مستقلّة عن مزوّد السحابة، مبنية على معايير مفتوحة (Docker، Kubernetes) وداعمة لـ GCP والاستضافة الذاتية والسحابة الهجينة.
+\item دمج عميق لـ MLflow لتتبّع التجارب آلياً، وSeldon Core لخدمة النماذج بمقاييس قابلة للتوسع على Kubernetes.
+\item تنفيذ تغليف ونشر النماذج بنقرة واحدة، يدعم TensorFlow وPyTorch وScikit-learn.
+\end{tightemize}
+\sectionsep
+\sectionsep
+
+\runsubsection{BigMama Technology}
+\descript{| Data Engineer}
+\hfill
+\location{سبتمبر 2017 -- يونيو 2019 | الجزائر العاصمة، الجزائر}
+\vspace{5pt}
+\begin{tightemize}
+\sectionsep
+\item بناء ونشر منصة رصد صحي في الوقت الفعلي للمسنّين الذين يعيشون وحدهم، باستخدام Akka وSpark وKafka وElasticsearch وFirebase — التوافر العالي كان متطلباً إنسانياً.
+\item تطوير SDK داخلي بـ Scala يوحّد التكامل عبر التقنيات (Firebase، Kafka، Akka)، ما حسّن الاتساق عبر عدة مشاريع.
+\item المساهمة في تصميم أنظمة موزَّعة معقّدة مبنية على نموذج الـ Actor.
+\end{tightemize}
+
+\section{المشاريع الشخصية والجامعية}
+
+\runsubsection{HomeLab}
+\descript{| Proxmox, TrueNAS, Nginx, VPN}
+\hfill
+\location{2025 -- حتى الآن | مشروع شخصي}
+
+بنية تحتية شخصية self-hosted على Proxmox/TrueNAS --- سحابة خاصة، نسخ احتياطي 3-2-1، ومختبر لاستكشاف تقنيات جديدة (تشغيل LLMs محلياً، إلخ). نفس مبادئ الموثوقية وقابلية التكرار التي أهتمّ بها مهنياً، مطبَّقةً في المنزل.
+\sectionsep
+\sectionsep
+
+\runsubsection{مشغّل فيديو بالإيماءات}
+\descript{| Scala, Akka, Keras}
+\hfill
+\location{2018 | مشروع جامعي}
+
+مشغّل فيديو يُتحكَّم به بالكامل عبر إيماءات اليد — تطبيق تفاعلي موزَّع يعمل كـ Akka actors مستقلّة تتواصل بشكل غير متزامن. كشف الإيماءات عبر شبكة عصبية مدرَّبة بـ Keras.
+
+\end{minipage}
+\end{document}

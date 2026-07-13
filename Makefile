@@ -5,6 +5,7 @@
 #   make pdf       # build all locale PDFs and stage them at repo root
 #   make pdf-en    # build the English PDF only
 #   make pdf-fr    # build the French PDF only
+#   make pdf-ar    # build the Arabic PDF only
 #   make all       # pdf + site (full reproducible build)
 #   make serve     # build, then serve dist/ on http://localhost:8000
 #   make clean     # remove dist/ and intermediate LaTeX artifacts
@@ -17,8 +18,9 @@ LATEX_OPTS := -interaction=nonstopmode -halt-on-error
 
 PDF_EN := haroune_mohammedi_cv_en.pdf
 PDF_FR := haroune_mohammedi_cv_fr.pdf
+PDF_AR := haroune_mohammedi_cv_ar.pdf
 
-.PHONY: all site pdf pdf-en pdf-fr serve clean
+.PHONY: all site pdf pdf-en pdf-fr pdf-ar serve clean
 
 # `make site` runs the Node build. It picks up any PDFs sitting at the
 # repo root (built by the pdf-* targets below) and copies them into dist/.
@@ -45,7 +47,14 @@ pdf-fr:
 	cp $(BUILD)/cv_fr.pdf $(PDF_FR)
 	@echo "→ $(PDF_FR) ready"
 
-pdf: pdf-en pdf-fr
+pdf-ar:
+	@mkdir -p $(BUILD)
+	cd cv && xelatex $(LATEX_OPTS) -output-directory=$(BUILD) -jobname=cv_ar resume_ar.tex
+	@cd cv && xelatex $(LATEX_OPTS) -output-directory=$(BUILD) -jobname=cv_ar resume_ar.tex > /dev/null
+	cp $(BUILD)/cv_ar.pdf $(PDF_AR)
+	@echo "→ $(PDF_AR) ready"
+
+pdf: pdf-en pdf-fr pdf-ar
 
 all: pdf site
 

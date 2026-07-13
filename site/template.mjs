@@ -76,11 +76,17 @@ ${alternates
     <meta property="og:description" content="${t.meta.description}" />
     <meta property="og:profile:first_name" content="Haroune" />
     <meta property="og:profile:last_name" content="Mohammedi" />
+    <meta property="og:image" content="${SITE_URL}/og-banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Haroune Mohammedi — Senior Data Engineer" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${t.meta.title}" />
     <meta name="twitter:description" content="${t.meta.description}" />
+    <meta name="twitter:image" content="${SITE_URL}/og-banner.png" />
+    <meta name="twitter:image:alt" content="Haroune Mohammedi — Senior Data Engineer" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -388,7 +394,7 @@ ${t.education.items
             ${t.contact.sub}
           </p>
           <div class="contact-links">
-            <a href="mailto:mohammedi.haroun@gmail.com" class="contact-link" aria-label="Email">
+            <a href="mailto:mohammedi.haroun@gmail.com" class="contact-link" aria-label="${t.hero.socials.email}">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"

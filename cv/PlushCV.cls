@@ -104,15 +104,50 @@
 \def\monofont        {OfficeCodeProD-Light}
 \def\monofontregular {OfficeCodeProD-Regular}
 
-% Arabic font scaffold — not loaded by default. To enable, drop an Arabic
-% OpenType font into fonts/ (Amiri, Noto Naskh Arabic, or Cairo are good
-% recruiter-readable choices) and uncomment the polyglossia \babelfont line
-% below in the language block.
-% \def\patharabicfont {fonts/amiri/}
-% \def\arabicfont     {Amiri-Regular}
-% \def\arabicfontbold {Amiri-Bold}
+% Arabic font — Amiri (OFL), bundled in fonts/amiri/.
+% (\arabicfont is owned by polyglossia/bidi once Arabic is set; we use a
+%  different macro name here to avoid collision.)
+\def\patharabicfont   {fonts/amiri/}
+\def\cvarabicfont     {Amiri-Regular.ttf}
+\def\cvarabicfontbold {Amiri-Bold.ttf}
+
+% In Arabic mode, re-route every Latin font slot to Amiri so that section
+% headings, subheadings, descript/location strings — which all explicitly
+% \fontspec the Latin family — render their Arabic glyphs correctly. Done
+% before \setmainfont below so the main/sans body also uses Amiri.
+\if@cv@arabic
+  \def\pathtitlefont      {\patharabicfont}
+  \def\firstnamefont      {\cvarabicfontbold}
+  \def\secondnamefont     {\cvarabicfont}
+  \def\titlefont          {\cvarabicfont}
+  \def\pathsubheadingfont {\patharabicfont}
+  \def\subheadingfont     {\cvarabicfontbold}
+  \def\pathdescriptorfont {\patharabicfont}
+  \def\descriptorfont     {\cvarabicfont}
+  \def\pathlocationfont   {\patharabicfont}
+  \def\locationfont       {\cvarabicfont}
+  \def\pathmainfont       {\patharabicfont}
+  \def\mainfont           {\cvarabicfont}
+  \def\mainfontbold       {\cvarabicfontbold}
+  \def\mainsansfont       {\cvarabicfont}
+  % Amiri's x-height is larger than Inter at the same point size, so the body
+  % needs a smaller nominal size to match the EN/FR visual density and fit
+  % everything on one page.
+  \def\mainfontsize       {8}
+  \def\subheadingsize     {10}
+  \def\descriptorsize     {9}
+  \def\locationsize       {7pt}
+\fi
 
 \usepackage{fontspec}
+
+% In Arabic mode, enable proper OpenType shaping for every fontspec call
+% (contextual forms, ligatures, lam-alef joining). The font itself must
+% support Arabic — Amiri does.
+\if@cv@arabic
+  \defaultfontfeatures{Script=Arabic}
+\fi
+
 \setmainfont[
   Color=primary,
   Path=\pathmainfont,
@@ -120,12 +155,34 @@
   UprightFeatures={SizeFeatures={Size=\mainfontsize}},
   BoldFeatures={SizeFeatures={Size=\mainfontsize}}
 ]{\mainfont}
-\setsansfont[
-  Scale=MatchLowercase,
-  Mapping=tex-text,
-  Path=\pathmainfont,
-  UprightFeatures={SizeFeatures={Size=\mainfontsize}}
-]{\mainsansfont}
+\if@cv@arabic
+  \setsansfont[
+    Scale=MatchLowercase,
+    Path=\pathmainfont,
+    UprightFeatures={SizeFeatures={Size=\mainfontsize}}
+  ]{\mainsansfont}
+\else
+  \setsansfont[
+    Scale=MatchLowercase,
+    Mapping=tex-text,
+    Path=\pathmainfont,
+    UprightFeatures={SizeFeatures={Size=\mainfontsize}}
+  ]{\mainsansfont}
+\fi
+
+% -----------------------------------------------------------------------------
+% textpos + titlesec — loaded BEFORE polyglossia/bidi.
+% -----------------------------------------------------------------------------
+% bidi (pulled in by polyglossia for Arabic) auto-patches packages that load
+% AFTER it. The bidi adaptation for titlesec (v0.1, 2010) is incompatible
+% with titlesec 2025 and triggers a hard "Missing \begin{document}" error,
+% so we load titlesec ahead of bidi to avoid the auto-patch entirely.
+% PlushCV's section macros do not depend on bidi-aware titlesec internals.
+\usepackage[absolute]{textpos}
+\setlength{\TPHorizModule}{1mm}
+\setlength{\TPVertModule}{1mm}
+
+\usepackage{titlesec}
 
 % -----------------------------------------------------------------------------
 % Language setup — polyglossia
@@ -137,10 +194,15 @@
 \if@cv@arabic
   \setdefaultlanguage{arabic}
   \setotherlanguage{english}
-  % To render Arabic glyphs, point polyglossia at an Arabic font:
-  % \newfontfamily\arabicfont[Path=\patharabicfont, Script=Arabic]{\arabicfont}
-  % TODO(arabic): the body of the .tex file must also flip the minipage
-  % column order and switch \raggedright → \raggedleft.
+  % Arabic main font (Amiri) must be declared in the .tex preamble, after
+  % \documentclass, once polyglossia/bidi are fully settled. Calling
+  % \setmainfont here (mid-bidi-init) produces spurious preamble output.
+  % bidi's \color adaptation emits unbalanced \beginL/\endR direction tags
+  % inside RTL paragraphs, which makes adjacent minipages overflow the
+  % outer line by exactly one column-width. \bidicolor is the same color
+  % switch without the direction toggles — safe to alias for our use case
+  % since color is only used for visual styling, never to scope text dir.
+  \let\color\bidicolor
 \else\if@cv@french
   \setdefaultlanguage{french}
   \setotherlanguage{english}
@@ -152,9 +214,6 @@
 % Date helpers
 % -----------------------------------------------------------------------------
 % \today output is now driven by polyglossia and follows the document language.
-\usepackage[absolute]{textpos}
-\setlength{\TPHorizModule}{1mm}
-\setlength{\TPVertModule}{1mm}
 
 % Locale-specific "Last Updated on" prefix. Overridable from the .tex if a
 % specific phrasing is preferred. Default uses polyglossia's language hooks.
@@ -189,13 +248,16 @@
 % -----------------------------------------------------------------------------
 % Section / subsection formatting
 % -----------------------------------------------------------------------------
-\usepackage{titlesec}
+% (titlesec itself is loaded earlier, before polyglossia — see note above.)
 \titlespacing{\section}{0pt}{5pt}{5pt}
 \titlespacing{\subsection}{0pt}{0pt}{0pt}
 \newcommand{\sectionsep}{\vspace{5pt}}
 
+% Note: do not put \raggedright/\raggedleft inside the titleformat — in RTL
+% bidi those declarations propagate to the surrounding paragraph and break
+% multi-minipage layouts.
 \titleformat{\section}{\color{title}
-\scshape\fontspec[Path=\pathtitlefont]{\titlefont}\fontsize{16pt}{24pt}\selectfont \raggedright}{}{0em}{}
+\scshape\fontspec[Path=\pathtitlefont]{\titlefont}\fontsize{16pt}{24pt}\selectfont}{}{0em}{}
 
 \titleformat{\subsection}{
 \color{subheadings}\fontspec[Path=\pathsubheadingfont]{\subheadingfont}\fontsize{\subheadingsize}{14pt}\selectfont\bfseries\MakeUppercase}{}{0em}{}
@@ -206,11 +268,28 @@
 \newcommand{\runsubsection}[1]{
 \color{subheadings}\fontspec[Path=\pathsubheadingfont]{\subheadingfont}\fontsize{\subheadingsize}{14pt}\selectfont\bfseries\MakeUppercase{#1}\normalfont}
 
+% In Arabic RTL mode, a `\raggedright` declaration inside \descript/\location
+% leaks into the surrounding paragraph and confuses the two-minipage layout
+% (the outer line ends up overfull by the width of one column). In LTR
+% languages the rule is `\raggedright`; in RTL we mirror to `\raggedleft`
+% via \@cv@flushside so the same logic produces "flush start of line" in
+% both directions.
+\if@cv@arabic
+  % In RTL bidi mode any \raggedright/\raggedleft declaration emitted mid-
+  % paragraph mutates \leftskip/\rightskip in a way that leaks across
+  % adjacent minipages and overflows the outer line by one column-width.
+  % Default RTL flushing (right-aligned, i.e. flush start of line) already
+  % matches what we want, so we emit no extra flushing inside descript/location.
+  \def\@cv@flushside{}
+\else
+  \def\@cv@flushside{\raggedright}
+\fi
+
 \newcommand{\descript}[1]{
-\color{subheadings}\raggedright\scshape\fontspec[Path=\pathdescriptorfont]{\descriptorfont}\fontsize{\descriptorsize}{13pt}\selectfont {#1} \normalfont}
+\color{subheadings}\@cv@flushside\scshape\fontspec[Path=\pathdescriptorfont]{\descriptorfont}\fontsize{\descriptorsize}{13pt}\selectfont {#1} \normalfont}
 
 \newcommand{\location}[1]{
-\color{headings}\raggedright\fontspec[Path=\pathlocationfont]{\locationfont}\fontsize{\locationsize}{12pt}\selectfont {#1} \normalfont}
+\color{headings}\@cv@flushside\fontspec[Path=\pathlocationfont]{\locationfont}\fontsize{\locationsize}{12pt}\selectfont {#1} \normalfont}
 
 % -----------------------------------------------------------------------------
 % Contact line — purely visual (icons + hyperlinks), no language-specific text

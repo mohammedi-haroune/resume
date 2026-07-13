@@ -169,7 +169,7 @@ export default {
         tags: ["Python", "MLflow", "Seldon Core", "Kubernetes", "Docker", "GCP"],
       },
       {
-        period: "Sep 2017 — Jul 2019",
+        period: "Sep 2017 — Jun 2019",
         location: "Algiers, Algeria",
         role: "Data Engineer",
         company: "BigMama Technology — Health Monitoring Platform",
@@ -210,7 +210,7 @@ export default {
       },
       {
         name: "Databases & APIs",
-        tags: ["MongoDB", "GraphQL", "Flask", "Django"],
+        tags: ["MongoDB", "GraphQL", "Flask", "FastAPI"],
       },
     ],
   },
@@ -222,7 +222,7 @@ export default {
       {
         year: "2025 — Present · Personal Project",
         name: "HomeLab",
-        stack: ["Proxmox", "Ansible", "Python", "Linux"],
+        stack: ["Proxmox", "TrueNAS", "Nginx", "VPN"],
         desc: `I've wanted a HomeLab for years. Last year I finally built it, and
           it's become my favourite project.
           <br /><br />
@@ -297,8 +297,8 @@ export default {
     titleLead: "Get in",
     titleAccent: "touch.",
     sub: `Open to Senior Data Engineer and Data Architect opportunities in
-      Paris and beyond. Always happy to talk about data architecture,
-      MLOps, or distributed systems.`,
+      Paris and beyond. Always happy to talk about data architecture
+      or distributed systems.`,
     emailLabel: "mohammedi.haroun@gmail.com",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",

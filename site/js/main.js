@@ -132,7 +132,7 @@
       ctx.fill();
       return true;
     });
-    requestAnimationFrame(draw);
+    if (!reducedMotion) requestAnimationFrame(draw);
   }
 
   window.addEventListener("resize", () => resize(), { passive: true });
@@ -143,8 +143,16 @@
 // ── NAV ──
 (function () {
   const nav = document.getElementById("nav");
-  const secs = document.querySelectorAll("section[id]");
   const links = document.querySelectorAll(".nav-links a");
+  const linkedIds = new Set(
+    Array.from(links)
+      .map((a) => a.getAttribute("href"))
+      .filter((h) => h && h.startsWith("#"))
+      .map((h) => h.slice(1)),
+  );
+  const secs = Array.from(document.querySelectorAll("section[id]")).filter(
+    (s) => linkedIds.has(s.id),
+  );
   window.addEventListener(
     "scroll",
     () => {
