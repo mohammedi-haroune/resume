@@ -13,16 +13,18 @@ personal content. Different parts have different licensing:
 
 2. Bundled fonts: cv/fonts/
    Each family ships under its own license — typically SIL Open Font
-   License 1.1 (Inter, Source Sans Pro, Office Code Pro). See the
+   License 1.1 (Inter, Source Sans Pro, Office Code Pro, Amiri). See the
    per-family license files (where present) inside each directory.
+   - Amiri (cv/fonts/amiri/) — SIL OFL 1.1, by Khaled Hosny and the Amiri
+     Project; used for Arabic body and headings in the AR CV.
 
 3. Icon set: cv/icons/
    PNG icons from icons8.com (Carbon Copy style). Licensed for personal
    use as bundled here; consult icons8.com for redistribution terms.
 
 4. Resume content and orchestration:
-   - cv/resume_en.tex, cv/resume_fr.tex
-   - site/template.mjs, site/css/, site/js/, site/locales/, site/public/
+   - cv/resume_{en,fr,ar}.tex
+   - site/template.mjs, site/css/, site/js/, site/locales/{en,fr,ar}.mjs, site/public/
    - build.mjs, Makefile, CLAUDE.md, README.md
    - Generated PDFs (haroune_mohammedi_cv_*.pdf)
    © Haroune Mohammedi — All rights reserved.

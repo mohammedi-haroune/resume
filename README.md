@@ -40,7 +40,7 @@ site/
   template.mjs             render(locale, alternates) → HTML
   css/styles.css           Logical-property, RTL-ready stylesheet
   js/main.js               Canvas + interactions (locale-agnostic)
-  locales/{en,fr}.mjs      Translation data
+  locales/{en,fr,ar}.mjs   Translation data
   public/                  Files copied verbatim into dist/ (CNAME, …)
 haroune_mohammedi_cv_*.pdf Built PDFs (committed; CI picks them up)
 ```

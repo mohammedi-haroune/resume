@@ -11,3 +11,4 @@ dist/
 # Local editor / OS noise
 .claude/
 .DS_Store
+.vscode/
