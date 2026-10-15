@@ -20,7 +20,7 @@ export default {
   meta: {
     title: "Haroune Mohammedi — Senior Data Engineer",
     description:
-      "Senior Data Engineer based in Paris. 7+ years building large-scale data pipelines on Databricks, PySpark, Kafka — bridging technical implementation and business impact.",
+      "Senior Data Engineer based in Paris. 9+ years building large-scale data pipelines on Databricks, PySpark, Kafka — bridging technical implementation and business impact.",
   },
 
   langSwitcher: {
@@ -47,7 +47,7 @@ export default {
     greeting: "I'm",
     contactLabel: "You can reach me on",
     socials: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
-    summary: `For the past seven years, I've been building large-scale data
+    summary: `For the past nine years, I've been building large-scale data
       pipelines that businesses actually depend on. At Engie that means
       designing infrastructure that moves
       <strong>50M+ rows a day</strong> of high-frequency energy data on
@@ -76,7 +76,7 @@ export default {
     title: "Who I am",
     paragraphs: [
       `I'm a Senior Data Engineer based in Paris with over
-       <span class="hl">7 years of experience</span> building data systems
+       <span class="hl">9 years of experience</span> building data systems
        that actually work in production.`,
       `My current focus is large-scale pipeline engineering on Databricks
        and PySpark. At Engie, I work with high-frequency energy consumption

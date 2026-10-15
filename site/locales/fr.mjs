@@ -19,7 +19,7 @@ export default {
   meta: {
     title: "Haroune Mohammedi — Senior Data Engineer",
     description:
-      "Senior Data Engineer basé à Paris. 7+ ans à concevoir des pipelines à grande échelle sur Databricks, PySpark, Kafka — expertise technique et impact business.",
+      "Senior Data Engineer basé à Paris. 9+ ans à concevoir des pipelines à grande échelle sur Databricks, PySpark, Kafka — expertise technique et impact business.",
   },
 
   langSwitcher: {
@@ -46,7 +46,7 @@ export default {
     greeting: "Je suis",
     contactLabel: "Retrouvez-moi sur",
     socials: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
-    summary: `Depuis sept ans, je conçois des pipelines de données à grande
+    summary: `Depuis neuf ans, je conçois des pipelines de données à grande
       échelle sur lesquels les entreprises s'appuient réellement. Chez
       Engie, cela signifie une infrastructure qui déplace
       <strong>plus de 50M de lignes/jour</strong> de données énergétiques
@@ -77,7 +77,7 @@ export default {
     title: "Qui suis-je",
     paragraphs: [
       `Senior Data Engineer basé à Paris, avec plus de
-       <span class="hl">7 ans d'expérience</span> à construire des
+       <span class="hl">9 ans d'expérience</span> à construire des
        systèmes de données qui tiennent vraiment en production.`,
       `Aujourd'hui, je suis focalisé sur l'ingénierie de pipelines à
        grande échelle sur Databricks et PySpark. Chez Engie, je traite des

@@ -15,7 +15,7 @@ The two deliverables intentionally have **separate sources** (the website covers
 
 - `en` — English (default; served at `/`)
 - `fr` — French (served at `/fr/`)
-- `ar` — Arabic, RTL (served at `/ar/`). Site is live; PDF still pending — `ar.mjs` points its `cvFile` at the English PDF as a fallback.
+- `ar` — Arabic, RTL. **Parked**: `ar.mjs` lives in `site/locales-wip/`, outside the build, so `/ar/` is not published. To re-enable, `git mv site/locales-wip/ar.mjs site/locales/` and rerun `make site`. PDF still pending — `ar.mjs` points its `cvFile` at the English PDF as a fallback.
 
 Adding a new locale to the site is a single step: drop `site/locales/<lang>.mjs` and rerun `make site`. `build.mjs` discovers locales, generates per-locale HTML, and wires hreflang + sitemap alternates automatically.
 
@@ -128,7 +128,7 @@ The resume leads with **Senior Data Engineer** positioning. MLOps experience is 
 
 ## Arabic notes
 
-The site Arabic (`/ar/`) is live. Translation conventions used in `ar.mjs`:
+The Arabic site is parked in `site/locales-wip/ar.mjs` (not built or published). Translation conventions used in `ar.mjs`:
 
 - Tech vocabulary stays English (Databricks, PySpark, MLOps, …) — same as the French market convention; that's what recruiters search for and what engineers actually say.
 - Job titles also stay English (`Senior Data Engineer`, `Data Architect`).

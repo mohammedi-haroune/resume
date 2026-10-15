@@ -47,7 +47,7 @@ export default {
   meta: {
     title: "Haroune Mohammedi — Senior Data Engineer",
     description:
-      "Senior Data Engineer مقيم في باريس. أكثر من 7 سنوات في تصميم خطوط بيانات على نطاق واسع على Databricks وPySpark وKafka — جسر بين التنفيذ التقني والأثر التجاري.",
+      "Senior Data Engineer مقيم في باريس. أكثر من 9 سنوات في تصميم خطوط بيانات على نطاق واسع على Databricks وPySpark وKafka — جسر بين التنفيذ التقني والأثر التجاري.",
   },
 
   langSwitcher: {
@@ -76,7 +76,7 @@ export default {
     greeting: "أنا",
     contactLabel: "تواصل معي عبر",
     socials: { email: "البريد", linkedin: "LinkedIn", github: "GitHub" },
-    summary: `خلال السنوات السبع الماضية، عملتُ على بناء خطوط بيانات
+    summary: `خلال السنوات التسع الماضية، عملتُ على بناء خطوط بيانات
       ضخمة تعتمد عليها الشركات في إنتاجها الفعلي. في Engie، يعني ذلك
       تصميم بنية تحتية تنقل
       <strong>أكثر من 50 مليون سجل يومياً</strong>
@@ -106,7 +106,7 @@ export default {
     title: "من أنا",
     paragraphs: [
       `أنا Senior Data Engineer مقيم في باريس، أتمتّع بـ
-       <span class="hl">أكثر من 7 سنوات من الخبرة</span>
+       <span class="hl">أكثر من 9 سنوات من الخبرة</span>
        في بناء أنظمة بيانات تعمل فعلاً في الإنتاج.`,
       `تركيزي الحالي على هندسة خطوط البيانات على نطاق واسع باستخدام
        Databricks وPySpark. في Engie، أعمل مع بيانات استهلاك الطاقة
