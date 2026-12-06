@@ -1,0 +1,9 @@
+{
+  "client_id": "https://haroune.me/studio/elevenlabs-client.json",
+  "client_name": "Studio",
+  "client_uri": "https://haroune.me/",
+  "redirect_uris": ["http://127.0.0.1:8791/callback", "http://localhost:8791/callback"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}
